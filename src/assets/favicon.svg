@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">ALTO PASSO — Apex Mark</title>
+  <rect width="64" height="64" rx="11" fill="#070707"/>
+
+  <path fill="#FFFFFF" d="M32 14L44 26H20Z"/>
+  <path fill="#FFFFFF" d="M20 26L32 38L20 50V38H8Z"/>
+  <path fill="#FFFFFF" d="M44 26L56 38H44V50L32 38Z"/>
+</svg>
