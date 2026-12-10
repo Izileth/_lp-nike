@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Logo from './Logo.tsx';
+import Logo from './Logo';
 
 const links = [
   { href: '#sobre', label: 'SOBRE NÓS' },
