@@ -42,7 +42,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
           {hits.map((p) => (
             <li key={p.id}>
               <a
-                href="#produtos"
+                href="#loja"
                 onClick={onClose}
                 className="flex justify-between border-b border-white/10 py-2 hover:opacity-60"
               >

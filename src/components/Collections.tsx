@@ -1,49 +1,49 @@
 import { collections, type Category } from '../data.ts';
 import { pad } from '../utils.ts';
-import Reveal from './Reveal.tsx';
+import { Heading, Label, RevealImage } from './Ui.tsx';
 
+/** 01 — Coleção */
 export default function Collections({ onSelect }: { onSelect: (c: Category) => void }) {
   return (
-    <section id="colecoes" className="px-5 pb-24 md:px-8 md:pb-32 lg:px-[2.7%]">
-      <div className="mb-10 flex items-end justify-between">
+    <section id="colecao" className="px-5 py-24 md:px-8 md:py-32 lg:px-[2.7%]">
+      <div className="mb-12 flex items-end justify-between gap-6">
         <div>
-          <Reveal as="p" className="font-mono text-[11px] uppercase tracking-widest text-white/50">
-            /02 — Coleções
-          </Reveal>
-          <Reveal as="h2" className="mt-3 text-4xl font-semibold tracking-tight md:text-6xl">
-            Linhas
-          </Reveal>
+          <Label>01 — Coleção</Label>
+          <Heading className="mt-3 text-[clamp(2.5rem,7vw,6.5rem)] font-semibold uppercase leading-[0.9] tracking-tight">Inverno 26</Heading>
         </div>
-        <a href="#produtos" className="hidden font-mono text-xs uppercase underline-offset-4 hover:underline md:block">
+        <a href="#loja" className="hidden font-mono text-xs uppercase underline-offset-4 hover:underline md:block">
           Ver tudo →
         </a>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {/* grid assimétrico: alturas e deslocamentos diferentes, como numa página de revista */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
         {collections.map((c, i) => (
-          <Reveal
+          <a
             key={c.name}
-            className={`group relative aspect-[4/5] overflow-hidden bg-neutral-800 ${
-              i === 2 ? 'md:col-span-2 md:aspect-[2/1] lg:col-span-1 lg:aspect-[4/5]' : ''
+            href="#loja"
+            onClick={() => onSelect(c.name)}
+            className={`group relative block ${
+              ['lg:col-span-5 aspect-[4/5]', 'lg:col-span-4 lg:mt-32 aspect-[4/5]', 'md:col-span-2 lg:col-span-3 lg:mt-12 aspect-[4/5] md:aspect-[2/1] lg:aspect-[3/4]'][i]
             }`}
           >
-            <a href="#produtos" onClick={() => onSelect(c.name)} className="block h-full">
-              <img
-                src={c.image}
-                alt={`Coleção ${c.name}`}
-                loading="lazy"
-                className="h-full w-full object-cover brightness-75 transition duration-700 group-hover:scale-105 group-hover:brightness-90"
-              />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                <div>
-                  <p className="font-mono text-[10px] uppercase text-white/70">/{pad(i + 1)}</p>
-                  <h3 className="text-3xl font-semibold uppercase tracking-tight md:text-4xl">{c.name}</h3>
-                  <p className="mt-1 text-sm text-white/80">{c.desc}</p>
-                </div>
-                <span className="rounded-full bg-white px-2.5 py-[3px] text-[10px] font-medium uppercase text-ink">Ver</span>
+            <RevealImage
+              src={c.image}
+              alt={`Coleção ${c.name}`}
+              className="absolute inset-0"
+              imgClassName="brightness-75 transition-[filter] duration-700 group-hover:brightness-95"
+              from={i === 1 ? 'right' : 'bottom'}
+              parallax={8}
+            />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+              <div>
+                <p className="font-mono text-[10px] uppercase text-white/70">/{pad(i + 1)}</p>
+                <h3 className="text-3xl font-semibold uppercase tracking-tight transition-transform duration-500 group-hover:-translate-y-1 md:text-4xl">{c.name}</h3>
+                <p className="mt-1 text-sm text-white/80">{c.desc}</p>
               </div>
-            </a>
-          </Reveal>
+              <span className="rounded-full bg-white px-2.5 py-[3px] text-[10px] font-medium uppercase text-ink">Ver</span>
+            </div>
+          </a>
         ))}
       </div>
     </section>
