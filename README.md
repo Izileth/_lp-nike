@@ -1,78 +1,65 @@
-# React + TypeScript + Vite
+# Alto Passo — Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page e vitrine editorial para a **Alto Passo**, marca de tênis urbanos desenhados para a cidade. O projeto apresenta uma experiência de página única focada em tipografia marcante, contraste entre tons escuros (`#121212`) e claro (`#f1f0ec`), carrossel interativo de modelos e catálogo filtrável por linha.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Carrossel Hero Interativo (`HeroCarousel`)**: exibição circular de 7 modelos em destaque, com layout responsivo (`desktop`, `tablet`, `mobile`), autoplay de 6 segundos (respeitando `prefers-reduced-motion`), navegação por setas do teclado e suporte a arraste/swipe.
+- **Cabeçalho, Menu e Busca (`Header`, `MenuOverlay`, `SearchOverlay`)**: barra fixa com transição ao rolar a página, menu em tela cheia, busca em tempo real por nome, cor ou categoria e contador de itens na sacola.
+- **Faixa Contínua (`Marquee`)**: ticker horizontal com informações comerciais e sazonais.
+- **Sobre a Marca (`About`)**: manifesto e indicadores institucionais (`/01 — Sobre nós`).
+- **Coleções e Catálogo (`Collections`, `Products`)**: apresentação das linhas **Corrida**, **Lifestyle** e **Skate**, integrada aos filtros da loja (`/03 — Produtos`) e adição à sacola.
+- **Destaque de Tecnologia (`Feature`)**: seção dedicada ao laboratório e à espuma de 3ª geração.
+- **Lojas Físicas e Newsletter (`Store`, `Newsletter`, `Footer`)**: listagem de endereços e horários em cinco capitais brasileiras, cadastro de e-mail para lançamentos e rodapé institucional.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- [React](https://react.dev/) 19 + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) 8 (com React Compiler via `babel-plugin-react-compiler`)
+- [Tailwind CSS](https://tailwindcss.com/) v4 (`@tailwindcss/vite`)
+- Tipografia: `Inter Tight` e `IBM Plex Mono` (Google Fonts)
+- Animações via CSS transitions/keyframes e `IntersectionObserver` (`Reveal`)
+- [ESLint](https://eslint.org/) para padronização de código
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Estrutura do Projeto
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+├── public/               # Favicons, ícones PWA e site.webmanifest
+├── src/
+│   ├── components/       # Seções da landing page e overlays de navegação/busca
+│   ├── hooks/            # Hook de breakpoint responsivo (useBreakpoint.ts)
+│   ├── App.tsx           # Composição das seções e estado global (menu, busca, filtro, sacola)
+│   ├── data.ts           # Catálogo de modelos, coleções, produtos e lojas
+│   ├── index.css         # Tema Tailwind, animações e utilitários CSS
+│   ├── main.tsx          # Ponto de entrada da aplicação
+│   └── utils.ts          # Formatação de moeda (BRL) e numeração
+├── index.html            # Metadados, fontes e root HTML
+└── package.json          # Dependências e scripts npm
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Como Executar
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Pré-requisitos
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) (versão LTS recomendada)
+- `npm`
 
+### Instalação e desenvolvimento
+
+```bash
+npm install
+npm run dev
 ```
+
+### Scripts disponíveis
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento do Vite |
+| `npm run build` | Executa a checagem de tipos (`tsc -b`) e gera o build de produção |
+| `npm run lint` | Executa o ESLint em todo o projeto |
+| `npm run preview` | Sobe um servidor local para pré-visualizar o build gerado em `dist/` |
+
+## Personalização de Conteúdo
+
+Os dados exibidos na página — modelos do carrossel, coleções, produtos e endereços das lojas — estão centralizados em [`src/data.ts`](src/data.ts). Para substituir as imagens externas por arquivos locais, adicione os assets em `public/` e atualize os caminhos no respectivo objeto.
