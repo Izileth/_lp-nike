@@ -5,7 +5,11 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --color-ink: #121212;
   --color-paper: #f1f0ec;
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* cor de fundo da página — o carrossel anima esta variável */
+  --bg: #121212;
 }
 
 html {
@@ -13,40 +17,15 @@ html {
 }
 
 body {
-  @apply bg-ink font-sans text-white antialiased;
+  background-color: var(--bg);
+  @apply font-sans text-white antialiased;
 }
 
-/* Slides do carrossel: a posição vem do React, a transição fica aqui */
-.slide {
-  transition:
-    left 0.9s var(--ease-out-expo),
-    top 0.9s var(--ease-out-expo),
-    width 0.9s var(--ease-out-expo),
-    height 0.9s var(--ease-out-expo),
-    opacity 0.6s ease;
-}
-
-/* Faixa rolante */
-.marquee {
-  animation: marquee 32s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Revelar ao rolar */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s var(--ease-out-expo),
-    transform 0.9s var(--ease-out-expo);
-}
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
+/* máscaras do SplitText: espaço extra para acentos (É, Ç) não serem cortados */
+.title-line,
+.title-line-mask {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
 }
 
 .no-scrollbar {
@@ -54,25 +33,4 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-/* Fade do título do carrossel */
-.fade-in {
-  animation: fade-in 0.6s ease both;
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .reveal {
-    transition: none;
-  }
-  .marquee,
-  .fade-in {
-    animation: none;
-  }
 }
