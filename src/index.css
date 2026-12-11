@@ -8,12 +8,69 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
+/* ---------- Base e proteção de layout ---------- */
+/* regras de base dentro de @layer base: os utilitários do Tailwind (h-full, max-w-none…) continuam vencendo */
+@layer base {
+  html {
+    background-color: var(--bg, var(--color-ink)); /* sem flash branco no overscroll */
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* reserva o espaço da barra: o layout não "pula" quando o scroll é travado (menu, busca, produto) */
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none; /* sem efeito elástico que desalinha o scroll com o GSAP */
+    /* Barra de rolagem personalizada — padrão moderno (Firefox e Chrome 121+) */
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.35) var(--color-ink);
+  }
+
+  body {
+    @apply font-sans text-white antialiased;
+    background-color: var(--bg, var(--color-ink));
+    min-height: 100svh;
+    overflow-x: clip; /* corta overflow horizontal sem criar novo contexto de scroll (não quebra pin/sticky) */
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #fff;
+    color: #121212;
+  }
 }
 
-body {
-  @apply bg-ink font-sans text-white antialiased;
+/* ---------- Barra de rolagem personalizada ---------- */
+/* Fallback para Safari e navegadores antigos baseados em WebKit */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.35);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink); /* afasta o polegar das bordas */
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.6);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 }
 
 /* Slides do carrossel: a posição vem do React, a transição fica aqui */
@@ -24,6 +81,14 @@ body {
     width 0.9s var(--ease-out-expo),
     height 0.9s var(--ease-out-expo),
     opacity 0.6s ease;
+}
+
+/* ---------- Performance ---------- */
+/* camadas que o GSAP anima o tempo todo */
+.slide,
+.title-layer {
+  backface-visibility: hidden;
+  contain: layout style;
 }
 
 /* Faixa rolante */
@@ -49,13 +114,6 @@ body {
   transform: none;
 }
 
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
 /* Fade do título do carrossel */
 .fade-in {
   animation: fade-in 0.6s ease both;
@@ -63,108 +121,6 @@ body {
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .reveal {
-    transition: none;
-  }
-  .marquee,
-  .fade-in {
-    animation: none;
-  }
-}
-
-
-/* ---------- Base e proteção de layout ---------- */
-html {
-  background-color: var(--bg); /* sem flash branco no overscroll */
-  color-scheme: dark;
-  scroll-behavior: smooth;
-  /* reserva o espaço da barra: o layout não "pula" quando o scroll é travado (menu, busca, produto) */
-  scrollbar-gutter: stable;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none; /* sem efeito elástico que desalinha o scroll com o GSAP */
-}
-
-body {
-  background-color: var(--bg);
-  @apply font-sans text-white antialiased;
-  min-height: 100svh;
-  overflow-x: clip; /* corta overflow horizontal sem criar novo contexto de scroll (não quebra pin/sticky) */
-  text-rendering: optimizeLegibility;
-}
-
-/* regras de base dentro de @layer base: os utilitários do Tailwind (h-full, max-w-none…) continuam vencendo */
-@layer base {
-  button {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    background: #fff;
-    color: #121212;
-  }
-}
-
-/* ---------- Barra de rolagem personalizada ---------- */
-/* Padrão moderno (Firefox e Chrome 121+) */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 0.35) var(--color-ink);
-}
-
-/* Fallback para Safari e navegadores antigos baseados em WebKit */
-@supports not (scrollbar-color: auto) {
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-ink);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(255 255 255 / 0.35);
-    border-radius: 999px;
-    border: 2px solid var(--color-ink); /* afasta o polegar das bordas */
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgb(255 255 255 / 0.6);
-  }
-  ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-}
-
-/* ---------- Performance ---------- */
-/* camadas que o GSAP anima o tempo todo */
-.slide,
-.title-layer {
-  backface-visibility: hidden;
-  contain: layout style;
-}
-
-/* ---------- Acessibilidade de movimento ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
 
@@ -181,4 +137,26 @@ html {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ---------- Acessibilidade de movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .slide,
+  .reveal {
+    transition: none;
+  }
+  .marquee,
+  .fade-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
